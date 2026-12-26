@@ -56,7 +56,45 @@ The program tests wallet creation, deposits, withdrawals, transfers, PIN changes
 
 Output:
 
-[Paste the actual output from WalletTest here.]
+[### Q1 — WalletTest
+```
+=== Valid deposit ===
+Deposit 1200: true
+
+=== Invalid deposit (0 or less) ===
+Deposit -50: false
+Deposit 0: false
+
+=== Withdrawal with wrong PIN ===
+Withdraw 100 with wrong PIN: false
+
+=== Successful withdrawal ===
+Withdraw 200 with correct PIN: true
+
+=== Transfer between wallets ===
+Transfer 300 from Ama to Kofi: true
+
+=== Withdrawal larger than balance ===
+Withdraw 5000 from Ama (balance 700.0): false
+
+=== Withdrawal that breaks daily limit ===
+Withdraw 4600 from Ama: false
+
+=== PIN change ===
+Change PIN with wrong old PIN: false
+Change PIN with invalid new PIN: false
+Change PIN correctly: true
+Withdraw with new PIN: true
+
+=== Invalid phone number caught ===
+Caught: Phone number must be 10 digits starting with 0
+
+=== Final wallets ===
+Ama Mensah (024****567): GHS 600.00
+Kofi Boateng (055****543): GHS 300.00
+Ama transactions: 4
+Kofi transactions: 1
+```]
 
 Question 2: Inheritance
 
@@ -64,7 +102,20 @@ The program creates different types of vehicles and displays their details and f
 
 Output:
 
-[]
+[### Q2 — VehicleTest
+```
+Reg: GR-1234-24 | Capacity: 15 | Route: Circle - Madina
+Fare for 20 km: GHS 21.00
+
+Reg: GR-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GHS 45.60
+
+Reg: GR-9012-24 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.00
+
+Reg: GR-3456-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 82.50
+```]
 
 Question 3: Polymorphism
 
@@ -72,7 +123,25 @@ The program tests different employee types, their salaries, bonuses and payroll 
 
 Output:
 
-[Paste the actual output from PayrollTest here.]
+[### Q3 — PayrollTest
+```
+=== Staff ===
+E001 | Ama Mensah | Salaried | GHS 4000.00
+E002 | Kofi Boateng | Hourly | GHS 4750.00
+E003 | Yaw Asante | Commission | GHS 4500.00
+E004 | Esi Owusu | Intern | GHS 1200.00
+
+Total payroll: GHS 14450.00
+
+Bonus for Kofi Boateng (default 10%): GHS 475.00
+Bonus for Kofi Boateng (15%): GHS 712.50
+
+=== Descriptions ===
+Ama Mensah is on a fixed amount.
+Kofi Boateng worked 180.0 hours.
+Yaw Asante sold GHS 50000.00.
+Esi Owusu is on a fixed amount.
+```]
 
 Question 4: Abstraction
 
@@ -80,7 +149,22 @@ The program tests SMS, email and push notifications, including recipient validat
 
 Output:
 
-[]
+[### Q4 — NotificationTest
+```
+=== Sending all ===
+[SMS] to 0241234567: Your results are ready. Please ... | Cost: GHS 0.05
+[Email] to ama@ug.edu.gh: Welcome to DCIT 201. | Cost: GHS 0.00
+[Push] to tok_abcdef123456: New notice posted. | Cost: GHS 0.00
+FAILED: invalid recipient for Email (not-an-email)
+[SMS] to 0559876543: This is a very long SMS message ... | Cost: GHS 0.10
+
+Total cost of valid notifications: GHS 0.15
+
+=== Scheduling all ===
+SMS to 0241234567 scheduled for 2026-12-01 09:00
+Email to ama@ug.edu.gh scheduled for 2026-12-01 09:00
+SMS to 0559876543 scheduled for 2026-12-01 09:00
+```]
 
 
 4. Answers to the README Questions
@@ -121,7 +205,10 @@ Trying to create an object directly from Notification produces a compiler error 
 
 Compiler Error:
 
-[]
+[NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hello");
+                        ^
+1 error]
 
 Notification is an abstract class because it provides common properties and methods for all notification types while leaving some methods for subclasses to implement.
 
